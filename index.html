@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiva Wellness — Built for Complete Recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8f8f8;
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --orange: #F05A28;
+      --orange-light: #FF6B35;
+      --black: #0D0D0D;
+      --white: #FFFFFF;
+      --off-white: #F8F8F8;
+      --light-grey: #F2F2F0;
+      --mid-grey: #E5E5E0;
+      --text-grey: #6B6B6B;
+      --text-dark: #1A1A1A;
+      --border: #E0E0DA;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 40px;
+      --container: 1280px;
+      --header-h: 64px;
+    }
+
+    /* ============================================================
+       ANNOUNCEMENT BAR
+    ============================================================ */
+    .announce {
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      padding: 10px 24px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .announce__item { display: flex; align-items: center; gap: 8px; }
+    .announce__item a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+    .announce__sep { color: #555; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .header__top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 40px;
+      height: var(--header-h);
+      gap: 24px;
+    }
+    .header__logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-transform: uppercase;
+      line-height: 1.1;
+      justify-self: center;
+    }
+    .header__search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      width: 280px;
+      justify-self: end;
+    }
+    .header__search input {
+      border: none;
+      background: none;
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      width: 100%;
+    }
+    .header__search input::placeholder { color: #aaa; }
+    .header__search svg { flex-shrink: 0; color: #aaa; }
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-self: start;
+    }
+    .header__actions a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-grey);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header__actions a:hover { color: var(--black); }
+    .header__cart {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--black);
+    }
+    .header__cart-count {
+      background: var(--orange);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .header__nav {
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0 40px;
+    }
+    .header__nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      padding: 14px 20px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .header__nav a:hover { border-bottom-color: var(--orange); color: var(--black); }
+    .header__nav a.active { border-bottom-color: var(--orange); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: calc(100vh - var(--header-h) - 40px);
+      min-height: 600px;
+      max-height: 820px;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 20%;
+      opacity: 0.75;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(0,0,0,0.72) 0%,
+        rgba(0,0,0,0.45) 55%,
+        rgba(0,0,0,0.10) 100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 80px 60px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      max-width: 820px;
+    }
+    .hero__eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 20px;
+    }
+    .hero__title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(42px, 5.5vw, 72px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero__subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.72);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+    .hero__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: var(--radius-lg);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #d94e1f; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+    .hero__badges {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      display: flex;
+      gap: 12px;
+      z-index: 2;
+    }
+    .hero__badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-lg);
+      padding: 10px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .hero__badge svg { opacity: 0.7; }
+
+    /* ============================================================
+       SOCIAL PROOF STRIP
+    ============================================================ */
+    .proof-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    .proof-strip__stat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .proof-strip__stat:last-child { border-right: none; }
+    .proof-strip__num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .proof-strip__num span { color: var(--orange); }
+    .proof-strip__label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-grey);
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       REVIEWS SOCIAL PROOF (UGC TILES)
+    ============================================================ */
+    .ugc {
+      background: var(--off-white);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+    .ugc__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .ugc__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+    .ugc__trusted {
+      background: linear-gradient(135deg, var(--orange) 0%, #FF8C42 100%);
+      border-radius: 16px;
+      padding: 48px 40px;
+      color: #fff;
+    }
+    .ugc__trusted-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+    .ugc__trusted-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    .ugc__trusted-sub {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+    .ugc__trusted-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.75;
+      margin-top: 20px;
+      max-width: 280px;
+    }
+    .ugc__stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 24px;
+    }
+    .ugc__stars svg { color: #fff; }
+    .ugc__stars-label {
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 8px;
+      opacity: 0.9;
+    }
+    .ugc__right-header {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+    }
+    .ugc__right-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .ugc__right-header p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-grey);
+      max-width: 380px;
+    }
+    .ugc__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .ugc__card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .ugc__card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--light-grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .ugc__card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ugc__card-img-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .ugc__card-body { padding: 20px; }
+    .ugc__card-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 10px;
+    }
+    .ugc__card-stars svg { color: #F5A623; }
+    .ugc__card-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .ugc__card-author {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--black);
+    }
+    .ugc__card-product {
+      font-size: 11px;
+      color: var(--text-grey);
+      margin-top: 2px;
+    }
+    .ugc__card-date {
+      font-size: 11px;
+      color: var(--text-grey);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SHOP BY CATEGORY
+    ============================================================ */
+    .categories {
+      background: #fff;
+      padding: 80px 0;
+    }
+    .categories__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-grey);
+      max-width: 520px;
+    }
+    .categories__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .categories__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      display: block;
+    }
+    .cat-card:first-child {
+      grid-column: span 2;
+      aspect-ratio: auto;
+      min-height: 480px;
+    }
+    .cat-card__bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease;
+    }
+    .cat-card:hover .cat-card__bg { transform: scale(1.04); }
+    .cat-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75) 100%);
+    }
+    .cat-card__body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px;
+    }
+    .cat-card__label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 6px;
+    }
+    .cat-card__name {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .cat-card:first-child .cat-card__name { font-size: 32px; }
+    .cat-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: var(--radius-lg);
+      transition: background 0.2s;
+    }
+    .cat-card:hover .cat-card__cta { background: #d94e1f; }
+
+    /* ============================================================
+       BEST SELLERS
+    ============================================================ */
+    .products {
+      background: var(--off-white);
+      padding: 80px 0;
+    }
+    .products__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .products__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .products__filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      color: var(--text-grey);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--black);
+      border-color: var(--black);
+      color: #fff;
+    }
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .product-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .product-card__img {
+      aspect-ratio: 1/1;
+      background: var(--light-grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .product-card__img img { transform: scale(1.05); }
+    .product-card__badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .badge--bestseller { background: var(--black); color: #fff; }
+    .badge--sale { background: var(--orange); color: #fff; }
+    .badge--new { background: #1A6B3C; color: #fff; }
+    .product-card__body { padding: 20px; }
+    .product-card__cat {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-grey);
+      margin-bottom: 6px;
+    }
+    .product-card__name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .product-card__price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .product-card__price {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--black);
+    }
+    .product-card__was {
+      font-size: 14px;
+      color: var(--text-grey);
+      text-decoration: line-through;
+    }
+    .product-card__save {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .product-card__cta {
+      width: 100%;
+      padding: 13px;
+      background: var(--black);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);
+      transition: background 0.2s;
+    }
+    .product-card__cta:hover { background: var(--orange); }
+    .products__footer {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--black);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--black); color: #fff; }
+
+    /* ============================================================
+       FULL-BLEED FEATURE BANNER (SAUNA)
+    ============================================================ */
+    .feature-banner {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .feature-banner__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .feature-banner__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+    }
+    .feature-banner__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px;
+      max-width: 600px;
+    }
+    .feature-banner__eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .feature-banner__title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 4.5vw, 60px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .feature-banner__desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+    .feature-banner__list {
+      list-style: none;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature-banner__list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+    }
+    .feature-banner__list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SCIENCE / WHY KIVA
+    ============================================================ */
+    .science {
+      background: #fff;
+      padding: 80px 0;
+    }
+    .science__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .science__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .science__header-img {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .science__header-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .science__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .science__item {
+      background: #fff;
+      padding: 36px 32px;
+    }
+    .science__item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+    .science__item-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .science__item-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-grey);
+    }
+
+    /* ============================================================
+       AMBASSADOR SECTION
+    ============================================================ */
+    .ambassadors {
+      background: var(--off-white);
+      padding: 80px 0;
+    }
+    .ambassadors__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .ambassadors__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .ambassadors__featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--black);
+      margin-bottom: 40px;
+    }
+    .ambassadors__featured-img {
+      aspect-ratio: 4/5;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+    .ambassadors__featured-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ambassadors__featured-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #1a1a1a 0%, #2d2d2d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+    }
+    .ambassadors__featured-content {
+      padding: 60px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ambassadors__featured-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .ambassadors__featured-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .ambassadors__featured-role {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+    }
+    .ambassadors__featured-quote {
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.82);
+      font-style: italic;
+      border-left: 3px solid var(--orange);
+      padding-left: 20px;
+      margin-bottom: 36px;
+    }
+    .ambassadors__grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+    .ambassador-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .ambassador-chip__avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--mid-grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .ambassador-chip__name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* ============================================================
+       SUSTAINABILITY
+    ============================================================ */
+    .sustainability {
+      background: #fff;
+      padding: 80px 0;
+    }
+    .sustainability__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sustainability__img {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #e8f0e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .sustainability__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sustainability__content .section-title { margin-bottom: 20px; }
+    .sustainability__content p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-grey);
+      margin-bottom: 16px;
+    }
+    .sustainability__content .btn-outline { margin-top: 16px; }
+
+    /* ============================================================
+       JOURNAL / BLOG
+    ============================================================ */
+    .journal {
+      background: var(--off-white);
+      padding: 80px 0;
+    }
+    .journal__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .journal__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .journal__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 20px;
+    }
+    .journal-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .journal-card__img {
+      aspect-ratio: 16/9;
+      background: var(--light-grey);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .journal-card:first-child .journal-card__img { aspect-ratio: 16/10; }
+    .journal-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .journal-card:hover .journal-card__img img { transform: scale(1.04); }
+    .journal-card__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .journal-card__cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .journal-card__title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .journal-card:first-child .journal-card__title { font-size: 24px; }
+    .journal-card__excerpt {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-grey);
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .journal-card__link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .journal-card__link:hover { color: var(--orange); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.65);
+      padding: 64px 0 0;
+    }
+    .footer__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer__brand-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer__brand-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .footer__socials {
+      display: flex;
+      gap: 12px;
+    }
+    .footer__social {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer__social:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+    .footer__col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer__links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: #fff; }
+    .footer__bottom {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer__bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer__bottom-links a {
+      color: rgba(255,255,255,0.35);
+      transition: color 0.2s;
+    }
+    .footer__bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ============================================================
+       PRODUCT PLACEHOLDER IMAGES
+    ============================================================ */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+
+    /* ============================================================
+       LINK HELPER
+    ============================================================ */
+    .view-all {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .view-all:hover { color: var(--orange); }
+
+    /* ============================================================
+       STAR SVG HELPER
+    ============================================================ */
+    .star { display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       ANNOUNCEMENT BAR
+  ============================================================ -->
+  <div class="announce">
+    <span class="announce__item">Our Biggest Sale Ever Is Now Live — <a href="#">Shop Now</a></span>
+    <span class="announce__sep">|</span>
+    <span class="announce__item">Fast &amp; Free Delivery Australia Wide On All Saunas &amp; Ice Baths</span>
+    <span class="announce__sep">|</span>
+    <span class="announce__item">Sign Up For $100 Off Your First Order Over $1,000 — <a href="#">Shop Now</a></span>
+    <span class="announce__sep">|</span>
+    <span class="announce__item">☎ 1800 945 229</span>
+    <span class="announce__sep">|</span>
+    <span class="announce__item">Live Chat</span>
+  </div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header">
+    <div class="header__top">
+      <div class="header__actions">
+        <a href="#">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </a>
+        <a href="#">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      </div>
+      <a href="#" class="header__logo">Kiva<br/>Wellness</a>
+      <div style="display:flex;align-items:center;gap:16px;justify-self:end;">
+        <div class="header__search">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" placeholder="What are you looking for?" />
+        </div>
+        <a href="#" class="header__cart">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="header__cart-count">0</span>
+        </a>
+      </div>
+    </div>
+    <nav class="header__nav">
+      <a href="#" class="active">Saunas</a>
+      <a href="#">Ice Bath + Chillers</a>
+      <a href="#">Bundles</a>
+      <a href="#">Sleep Tech</a>
+      <a href="#">Red Light Therapy</a>
+      <a href="#">Accessories</a>
+      <a href="#">About</a>
+      <a href="#">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Built for Complete Recovery.</p>
+      <h1 class="hero__title">Powering Elite<br/>Performance.<br/>Supporting Your<br/>Daily Recovery.</h1>
+      <p class="hero__subtitle">Science-backed sauna, cold exposure and red light systems engineered for sleep, resilience and performance.</p>
+      <div class="hero__cta-row">
+        <a href="#" class="btn-primary">Explore Recovery Systems</a>
+        <a href="#" class="btn-ghost">View All Products</a>
+      </div>
+    </div>
+    <div class="hero__badges">
+      <div class="hero__badge">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Free Australia Delivery
+      </div>
+      <div class="hero__badge">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Flexible Finance Options
+      </div>
+      <div class="hero__badge">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        Specialist Support
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOCIAL PROOF STRIP
+  ============================================================ -->
+  <div class="proof-strip">
+    <div class="proof-strip__stat">
+      <div class="proof-strip__num">4.9<span>★</span></div>
+      <div class="proof-strip__label">Average Rating</div>
+    </div>
+    <div class="proof-strip__stat">
+      <div class="proof-strip__num">2,000<span>+</span></div>
+      <div class="proof-strip__label">Verified Reviews</div>
+    </div>
+    <div class="proof-strip__stat">
+      <div class="proof-strip__num">60K<span>+</span></div>
+      <div class="proof-strip__label">Happy Customers</div>
+    </div>
+    <div class="proof-strip__stat">
+      <div class="proof-strip__num">98<span>%</span></div>
+      <div class="proof-strip__label">Would Recommend</div>
+    </div>
+    <div class="proof-strip__stat">
+      <div class="proof-strip__num">0<span>%</span></div>
+      <div class="proof-strip__label">APR Finance Available</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       UGC / REVIEWS SECTION
+  ============================================================ -->
+  <section class="ugc">
+    <div class="ugc__inner">
+      <div class="ugc__header">
+        <div class="ugc__trusted">
+          <div class="ugc__trusted-label">Trusted by</div>
+          <div class="ugc__trusted-num">60,000+</div>
+          <div class="ugc__trusted-sub">Australians</div>
+          <p class="ugc__trusted-desc">From everyday Australians to elite athletes — Kiva Wellness is the recovery brand of choice across the country.</p>
+          <div class="ugc__stars">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="ugc__stars-label">4.9 / 5 — 2,000+ reviews</span>
+          </div>
+        </div>
+        <div class="ugc__right-header">
+          <h2>Real Results from<br/>Real Australians.</h2>
+          <p>Our customers are athletes, parents, professionals and everyday people who've made recovery a priority. Here's what they're saying.</p>
+        </div>
+      </div>
+      <div class="ugc__grid">
+        <!-- Review 1 -->
+        <div class="ugc__card">
+          <div class="ugc__card-img">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&auto=format&fit=crop" alt="Customer sauna" />
+            <span class="ugc__card-img-label">User Photo</span>
+          </div>
+          <div class="ugc__card-body">
+            <div class="ugc__card-stars">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="ugc__card-text">"This is the best purchase I've made! I did my research and Kiva was the best option. The delivery was excellent — our delivery guys were so good! Thank you! Install was good (especially for a married couple!)"</p>
+            <div class="ugc__card-author">Jye H.</div>
+            <div class="ugc__card-product">Kiva Rise+ 4 Person Full Spectrum Sauna</div>
+            <div class="ugc__card-date">Published 20/02/26</div>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div class="ugc__card">
+          <div class="ugc__card-img">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80&auto=format&fit=crop" alt="Customer ice bath" />
+            <span class="ugc__card-img-label">User Photo</span>
+          </div>
+          <div class="ugc__card-body">
+            <div class="ugc__card-stars">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="ugc__card-text">"I love my Kiva ice bath! I feel energised and mentally sharp after every session. Setup was easy, fits perfectly on our driveway. Highly recommend!"</p>
+            <div class="ugc__card-author">Sarah M.</div>
+            <div class="ugc__card-product">Kiva Ice Bath Pro — Freestanding Cold Plunge</div>
+            <div class="ugc__card-date">Published 14/02/26</div>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div class="ugc__card">
+          <div class="ugc__card-img">
+            <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=600&q=80&auto=format&fit=crop" alt="Customer sleep tech" />
+            <span class="ugc__card-img-label">User Photo</span>
+          </div>
+          <div class="ugc__card-body">
+            <div class="ugc__card-stars">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="ugc__card-text">"Exceeded all expectations. Very hot sleeper and I'm now sleeping comfortably on 27-degree nights. Design is sleek and solid. Setup is a breeze, and the unit is quiet. Yet to see how it holds up long term but I'm very happy after 30 days."</p>
+            <div class="ugc__card-author">Alex T.</div>
+            <div class="ugc__card-product">Kiva Circadian Sleep Pod® — Cooling Mattress Topper</div>
+            <div class="ugc__card-date">Published 08/02/26</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHOP BY CATEGORY
+  ============================================================ -->
+  <section class="categories">
+    <div class="categories__inner">
+      <div class="categories__header">
+        <div>
+          <p class="section-eyebrow">Shop by Category</p>
+          <h2 class="section-title">Your Complete<br/>Recovery Ecosystem.</h2>
+        </div>
+        <a href="#" class="view-all">View All Products →</a>
+      </div>
+      <div class="categories__grid">
+        <!-- Featured: Saunas -->
+        <a href="#" class="cat-card">
+          <div class="cat-card__bg" style="background-image:url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1200&q=85&auto=format&fit=crop');"></div>
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__body">
+            <div class="cat-card__label">Heat Therapy</div>
+            <div class="cat-card__name">Infrared Saunas</div>
+            <span class="cat-card__cta">Shop Saunas →</span>
+          </div>
+        </a>
+        <!-- Ice Baths -->
+        <a href="#" class="cat-card">
+          <div class="cat-card__bg" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=85&auto=format&fit=crop');"></div>
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__body">
+            <div class="cat-card__label">Cold Therapy</div>
+            <div class="cat-card__name">Ice Baths</div>
+            <span class="cat-card__cta">Shop Now →</span>
+          </div>
+        </a>
+        <!-- Red Light -->
+        <a href="#" class="cat-card">
+          <div class="cat-card__bg" style="background-image:url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=85&auto=format&fit=crop');"></div>
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__body">
+            <div class="cat-card__label">Light Therapy</div>
+            <div class="cat-card__name">Red Light</div>
+            <span class="cat-card__cta">Shop Now →</span>
+          </div>
+        </a>
+        <!-- Sleep Tech -->
+        <a href="#" class="cat-card">
+          <div class="cat-card__bg" style="background-image:url('https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=800&q=85&auto=format&fit=crop');"></div>
+          <div class="cat-card__overlay"></div>
+          <div class="cat-card__body">
+            <div class="cat-card__label">Sleep Technology</div>
+            <div class="cat-card__name">Sleep Tech</div>
+            <span class="cat-card__cta">Shop Now →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BEST SELLERS
+  ============================================================ -->
+  <section class="products">
+    <div class="products__inner">
+      <div class="products__header">
+        <div>
+          <p class="section-eyebrow">Best Sellers</p>
+          <h2 class="section-title">Most Loved Products.</h2>
+        </div>
+        <div>
+          <div class="products__filters">
+            <button class="filter-pill active">All</button>
+            <button class="filter-pill">Saunas</button>
+            <button class="filter-pill">Ice Baths</button>
+            <button class="filter-pill">Red Light</button>
+            <button class="filter-pill">Sleep Tech</button>
+            <button class="filter-pill">Bundles</button>
+          </div>
+        </div>
+      </div>
+      <div class="products__grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-card__img" style="background:linear-gradient(135deg,#2a1a0e,#5a3520);">
+            <div class="img-placeholder">🧖</div>
+            <span class="product-card__badge badge--bestseller">Best Seller</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__cat">Infrared Sauna</div>
+            <div class="product-card__name">Kiva Radiance™ 2 Person Full Spectrum Infrared Sauna</div>
+            <div class="product-card__price-row">
+              <span class="product-card__price">$5,495</span>
+            </div>
+            <button class="product-card__cta">Shop Now</button>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-card__img" style="background:linear-gradient(135deg,#3a2010,#7a4a28);">
+            <div class="img-placeholder">🔥</div>
+            <span class="product-card__badge badge--sale">Save $1,500</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__cat">Infrared Sauna</div>
+            <div class="product-card__name">Kiva Rise+ 4 Person Full Spectrum Infrared Sauna</div>
+            <div class="product-card__price-row">
+              <span class="product-card__price">$5,995</span>
+              <span class="product-card__was">$7,495</span>
+              <span class="product-card__save">Save $1,500</span>
+            </div>
+            <button class="product-card__cta">Shop Now</button>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-card__img" style="background:linear-gradient(135deg,#0a1a2e,#1a3a5e);">
+            <div class="img-placeholder">🧊</div>
+            <span class="product-card__badge badge--new">Most Popular</span>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__cat">Cold Therapy</div>
+            <div class="product-card__name">Kiva Ice Bath Pro — Freestanding Cold Plunge</div>
+            <div class="product-card__price-row">
+              <span class="product-card__price">$2,995</span>
+            </div>
+            <button class="product-card__cta">Shop Now</button>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-card__img" style="background:linear-gradient(135deg,#1a0e2e,#3a1a5e);">
+            <div class="img-placeholder">🌙</div>
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__cat">Sleep Technology</div>
+            <div class="product-card__name">Kiva Circadian Sleep Pod® — Cooling Mattress Topper</div>
+            <div class="product-card__price-row">
+              <span class="product-card__price">$795</span>
+            </div>
+            <button class="product-card__cta">Shop Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="products__footer">
+        <a href="#" class="btn-outline">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FULL-BLEED FEATURE BANNER
+  ============================================================ -->
+  <section class="feature-banner">
+    <div class="feature-banner__bg"></div>
+    <div class="feature-banner__overlay"></div>
+    <div class="feature-banner__content">
+      <p class="feature-banner__eyebrow">Infrared Saunas</p>
+      <h2 class="feature-banner__title">Deep Heat.<br/>Deep Recovery.</h2>
+      <p class="feature-banner__desc">Experience the most advanced infrared sauna technology available in Australia. Full spectrum heating, medical-grade chromotherapy, and Bluetooth audio — all in one.</p>
+      <ul class="feature-banner__list">
+        <li>Muscle recovery &amp; pain relief</li>
+        <li>Improved circulation &amp; cardiovascular health</li>
+        <li>Detoxification &amp; skin rejuvenation</li>
+        <li>Better sleep &amp; stress reduction</li>
+      </ul>
+      <div class="hero__cta-row">
+        <a href="#" class="btn-primary">Shop Saunas</a>
+        <a href="#" class="btn-ghost">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCIENCE / WHY KIVA
+  ============================================================ -->
+  <section class="science">
+    <div class="science__inner">
+      <div class="science__header">
+        <div>
+          <p class="section-eyebrow">Why Kiva</p>
+          <h2 class="section-title">Science-Backed.<br/>Results-Driven.</h2>
+          <p class="section-subtitle" style="margin-top:16px;">Every product in the Kiva range is engineered around the latest sports science and recovery research — so you can perform at your best, every day.</p>
+          <a href="#" class="btn-outline" style="margin-top:32px;">Our Science →</a>
+        </div>
+        <div class="science__header-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=85&auto=format&fit=crop" alt="Recovery science" />
+        </div>
+      </div>
+      <div class="science__grid">
+        <div class="science__item">
+          <div class="science__item-icon">💪</div>
+          <div class="science__item-title">Muscle Recovery</div>
+          <p class="science__item-desc">Reduce soreness, speed repair, and improve mobility after training. Heat and cold therapy work synergistically to accelerate recovery.</p>
+        </div>
+        <div class="science__item">
+          <div class="science__item-icon">❤️</div>
+          <div class="science__item-title">Heart Health</div>
+          <p class="science__item-desc">Regular infrared sauna use mimics cardiovascular exercise, improving circulation, reducing blood pressure and supporting heart health.</p>
+        </div>
+        <div class="science__item">
+          <div class="science__item-icon">🧠</div>
+          <div class="science__item-title">Mental Clarity</div>
+          <p class="science__item-desc">Cold therapy triggers endorphin release and reduces cortisol, while heat therapy promotes deep relaxation and stress relief.</p>
+        </div>
+        <div class="science__item">
+          <div class="science__item-icon">✨</div>
+          <div class="science__item-title">Skin &amp; Anti-Ageing</div>
+          <p class="science__item-desc">Red light therapy boosts collagen production, reduces fine lines, evens skin tone and texture for a natural, youthful glow.</p>
+        </div>
+        <div class="science__item">
+          <div class="science__item-icon">😴</div>
+          <div class="science__item-title">Sleep &amp; Wellbeing</div>
+          <p class="science__item-desc">Support your circadian rhythm, deepen sleep quality, and lower inflammation with our sleep technology and recovery protocols.</p>
+        </div>
+        <div class="science__item">
+          <div class="science__item-icon">⚡</div>
+          <div class="science__item-title">Exercise Performance</div>
+          <p class="science__item-desc">Heat acclimation and cold exposure improve VO2 max, endurance, and explosive power — giving you a competitive edge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AMBASSADORS
+  ============================================================ -->
+  <section class="ambassadors">
+    <div class="ambassadors__inner">
+      <div class="ambassadors__header">
+        <div>
+          <p class="section-eyebrow">Brand Ambassadors</p>
+          <h2 class="section-title">Backed by Australia's<br/>Best Athletes.</h2>
+        </div>
+        <a href="#" class="btn-outline">Meet Our Ambassadors →</a>
+      </div>
+      <div class="ambassadors__featured">
+        <div class="ambassadors__featured-img">
+          <div class="ambassadors__featured-img-placeholder">🏋️‍♀️</div>
+        </div>
+        <div class="ambassadors__featured-content">
+          <div class="ambassadors__featured-tag">— Featured Ambassador</div>
+          <div class="ambassadors__featured-name">Chontel Duncan</div>
+          <div class="ambassadors__featured-role">Fitness Trainer &amp; Wellness Advocate</div>
+          <blockquote class="ambassadors__featured-quote">"I've tried many recovery methods in my fitness journey, but nothing compares to the rejuvenating experience of my Infrared sauna. It's become an essential part of my daily routine."</blockquote>
+          <a href="#" class="btn-primary">View Chontel's Picks →</a>
+        </div>
+      </div>
+      <div class="ambassadors__grid">
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">Kayla Itsines</div></div>
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">Scott Pendlebury</div></div>
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">Morgan Mitchell</div></div>
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">Emily Skye</div></div>
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">Khan Porter</div></div>
+        <div class="ambassador-chip"><div class="ambassador-chip__avatar">👤</div><div class="ambassador-chip__name">James Newbury</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SUSTAINABILITY
+  ============================================================ -->
+  <section class="sustainability">
+    <div class="sustainability__inner">
+      <div class="sustainability__img">🌿</div>
+      <div class="sustainability__content">
+        <p class="section-eyebrow">Sustainability</p>
+        <h2 class="section-title">We Plant a Tree<br/>for Every Sale.</h2>
+        <p>We care deeply about our planet and the footprints we leave behind. We are proud to partner with Reforest Now, a non-profit organisation dedicated to expanding and conserving our Australian rainforests.</p>
+        <p>Every Kiva Wellness purchase directly funds the planting of a native Australian tree. To date, we've planted over 60,000 trees across Queensland, New South Wales and Victoria.</p>
+        <a href="#" class="btn-outline">Find Out More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WELLNESS JOURNAL
+  ============================================================ -->
+  <section class="journal">
+    <div class="journal__inner">
+      <div class="journal__header">
+        <div>
+          <p class="section-eyebrow">Wellness Journal</p>
+          <h2 class="section-title">Expert Insights &amp;<br/>Recovery Guides.</h2>
+        </div>
+        <a href="#" class="view-all">View All Articles →</a>
+      </div>
+      <div class="journal__grid">
+        <!-- Featured -->
+        <div class="journal-card">
+          <div class="journal-card__img">
+            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=900&q=80&auto=format&fit=crop" alt="Sauna article" />
+          </div>
+          <div class="journal-card__body">
+            <div class="journal-card__cat">Featured Article</div>
+            <div class="journal-card__title">Far vs Full Spectrum Infrared Saunas — What's The Difference?</div>
+            <p class="journal-card__excerpt">Understanding the difference between far and full spectrum infrared saunas can help you choose the right model for your wellness goals and budget.</p>
+            <a href="#" class="journal-card__link">Read More →</a>
+          </div>
+        </div>
+        <!-- Article 2 -->
+        <div class="journal-card">
+          <div class="journal-card__img">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80&auto=format&fit=crop" alt="Ice bath article" />
+          </div>
+          <div class="journal-card__body">
+            <div class="journal-card__cat">Cold Therapy</div>
+            <div class="journal-card__title">The Ultimate Guide to Ice Baths in Australia</div>
+            <p class="journal-card__excerpt">Everything you need to know about cold water immersion for recovery and performance.</p>
+            <a href="#" class="journal-card__link">Read More →</a>
+          </div>
+        </div>
+        <!-- Article 3 -->
+        <div class="journal-card">
+          <div class="journal-card__img">
+            <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=600&q=80&auto=format&fit=crop" alt="Sleep article" />
+          </div>
+          <div class="journal-card__body">
+            <div class="journal-card__cat">Sleep Health</div>
+            <div class="journal-card__title">How to Get a Good Night's Sleep — Science-Backed Tips</div>
+            <p class="journal-card__excerpt">Practical, evidence-based strategies to improve your sleep quality and wake up feeling restored.</p>
+            <a href="#" class="journal-card__link">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand-logo">Kiva<br/>Wellness</div>
+        <p class="footer__brand-desc">Elevating your wellbeing &amp; recovery. Premium wellness technology for every Australian home.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social">in</a>
+          <a href="#" class="footer__social">f</a>
+          <a href="#" class="footer__social">▶</a>
+          <a href="#" class="footer__social">♪</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Shop</div>
+        <ul class="footer__links">
+          <li><a href="#">Saunas</a></li>
+          <li><a href="#">Ice Baths + Chillers</a></li>
+          <li><a href="#">Red Light Therapy</a></li>
+          <li><a href="#">Sleep Tech</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Bundles</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <ul class="footer__links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Brand Ambassadors</a></li>
+          <li><a href="#">Wellness Journal</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Delivery</a></li>
+          <li><a href="#">Returns &amp; Warranty</a></li>
+          <li><a href="#">Financing Options</a></li>
+          <li><a href="#">1800 945 229</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Kiva Wellness. All rights reserved.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filter pills
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
